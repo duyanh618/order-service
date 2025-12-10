@@ -1,11 +1,15 @@
 server:
-  port: 8082
+  port: 8083
 
 spring:
   application:
     name: product-service
   datasource:
+<<<<<<< HEAD
     url: jdbc:mysql://localhost:3306/product_service_db?createDatabaseIfNotExist=true
+=======
+    url: jdbc:mysql://localhost:3306/order_service_db?createDatabaseIfNotExist=true
+>>>>>>> b7d835e (Mô tả thay đổi)
     username: root
     password: 18052005
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -19,8 +23,12 @@ spring:
 
 services:
   user-service: http://localhost:8081
+<<<<<<< HEAD
   management:
   endpoints:
     web:
       exposure:
         include: health,info
+=======
+  product-service: http://localhost:8082
+>>>>>>> b7d835e (Mô tả thay đổi)
