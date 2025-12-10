@@ -1,4 +1,4 @@
-package com.foodapp.product.config;
+package com.ecommerce.order.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,10 +11,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> {})              
-            .csrf(csrf -> csrf.disable()) 
+            .cors(cors -> {})              // dùng cấu hình CORS từ WebConfig
+            .csrf(csrf -> csrf.disable())  // tắt CSRF cho REST API
             .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll()  
+                .anyRequest().permitAll()  // cho phép tất cả endpoint
             );
         return http.build();
     }

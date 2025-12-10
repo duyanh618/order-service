@@ -27,7 +27,7 @@ public class UserServiceClient {
         try {
             return userWeb()
                     .get()
-                    .uri("/api/users/{id}", userId)
+                    .uri("/api/auth/{id}", userId)
                     .retrieve()
                     .bodyToMono(UserInfo.class)
                     .block();

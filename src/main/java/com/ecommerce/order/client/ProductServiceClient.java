@@ -7,6 +7,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.core.ParameterizedTypeReference;
+import java.util.List;
+import java.util.Map;
 
 @Component
 @RequiredArgsConstructor
@@ -27,6 +30,19 @@ public class ProductServiceClient {
                     .uri("/api/products/{id}", productId)
                     .retrieve()
                     .bodyToMono(ProductInfo.class)
+                    .block();
+        } catch (Exception e) {
+            throw new RuntimeException("Không thể kết nối tới Product Service: " + e.getMessage());
+        }
+    }
+    public Map<Long, String> getProductIdNameMap(List<Long> listID) {
+        try {
+            return productWeb()
+                    .post()
+                    .uri("/api/products/name")
+                    .bodyValue(listID)
+                    .retrieve()
+                    .bodyToMono(new ParameterizedTypeReference<Map<Long, String>>() {})
                     .block();
         } catch (Exception e) {
             throw new RuntimeException("Không thể kết nối tới Product Service: " + e.getMessage());

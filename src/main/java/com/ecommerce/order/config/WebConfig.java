@@ -1,4 +1,4 @@
-package com.foodapp.product.config;
+package com.ecommerce.order.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,10 +13,16 @@ public class WebConfig {
       @Override
       public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-          .allowedOrigins("*")
+          // Khai báo danh sách origin được phép khi cần credentials
+          .allowedOrigins(
+            "http://localhost:3000",
+            "http://localhost:3001",
+            "http://localhost:3002"
+          )
           .allowedMethods("GET","POST","PUT","DELETE","PATCH","OPTIONS")
           .allowedHeaders("*")
-          .allowCredentials(false)
+          // Cho phép gửi cookie/credentials cho frontend
+          .allowCredentials(true)
           .maxAge(3600);
       }
     };
